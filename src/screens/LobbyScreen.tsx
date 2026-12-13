@@ -72,6 +72,9 @@ export function LobbyScreen({ onStartGame, onPlayOnline }: LobbyScreenProps) {
       <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
         ColorHunt
       </h1>
+      <p className="-mt-4 max-w-sm text-center text-sm text-neutral-400">
+        A party game for friends: find something real that matches the target colour. The camera scores how close you got.
+      </p>
 
       {/* Players */}
       <div className="w-full max-w-sm rounded-2xl bg-white/5 p-6">
