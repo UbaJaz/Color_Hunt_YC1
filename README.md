@@ -1,8 +1,32 @@
 # ColorHunt
 
-ColorHunt is a real-time color-matching game for groups of friends playing either on a single device (pass-and-play) or online, each on their own phone with a room code (see Online multiplayer below). Challenge links (Copy challenge link in the lobby) give everyone the same colours, and the final screen can share a results image. Players take turns pointing their phone camera at a real-world object and trying to match a randomly chosen target color. The game scores each attempt using perceptually accurate color science (CIELAB + CIEDE2000), assigns rarity tiers to extracted colors, and tracks results across rounds.
+A party game for friends: you get a target colour and 45 seconds to find something real that matches it. Your phone's camera scores how close you got.
 
----
+[![CI](https://github.com/UbaJaz/Color_Hunt_YC1/actions/workflows/ci.yml/badge.svg)](https://github.com/UbaJaz/Color_Hunt_YC1/actions/workflows/ci.yml)
+
+React, TypeScript and Vite, with a separate colour-science package. Installable as a PWA. No sign-up.
+
+## Try it
+
+**Live: [colorhunt-game.vercel.app](https://colorhunt-game.vercel.app)** (open it on a phone: the game needs a camera). Demo video: [youtu.be/lmhUB0jouaE](https://youtu.be/lmhUB0jouaE).
+
+| Lobby | Your turn | Result | Reveal | Online room |
+|---|---|---|---|---|
+| ![Lobby](docs/showcase/1-lobby.png) | ![Capture](docs/showcase/2-capture.jpg) | ![Result](docs/showcase/3-result.png) | ![Reveal](docs/showcase/4-reveal.png) | ![Online](docs/showcase/6-online.png) |
+
+## What it does
+
+- **Pass and play** on one phone, or **online** with a room code, each player on their own phone.
+- The camera picks out the colour of the object you tap (k-means in CIELAB, glare and lighting checks) and scores it against the target with **CIEDE2000**, the colour-difference formula used in print and paint.
+- An optional white-balance shot corrects for the room's lighting.
+- Friends vote on each other's finds for bonus points, then a reveal shows every pick next to the target.
+- Colour packs, theme prompts, memory mode, two-colour rounds, a daily challenge with a streak, challenge links, a colour-blind aid, and a shareable results image.
+
+## How it was built
+
+Jaswin Chinthala and Ubayd Hattas built it with **Claude Code**: the first version in July 2026, most of the game features in November. Jaswin built the colour-science package and most of the later game features; Ubayd built the first pass-and-play game loop and capture flow, and set up CI and Dependabot. Claude Code wrote the code from written plans and briefs, and separate audit passes (kept in `docs/archive/`) turned what they found into fix commits. The colour science has its own test log in [docs/VERIFICATION.md](docs/VERIFICATION.md), and CI runs the tests, lint and a production build on every push.
+
+**Not yet checked on real phones:** the camera, white-balance lock, share sheet, PWA install and a full online round with several real players have only been tested in desktop browsers and headless Chrome.
 
 ## How to play
 
@@ -71,7 +95,7 @@ Key modules:
 
 See `packages/color-science/HANDOFF.md` for the full public API.
 
-### `src/` — Partner's track (UI / game-flow)
+### `src/` — Ubayd's track at first (UI / game flow), extended by Jaswin
 
 ```
 src/
@@ -150,10 +174,11 @@ The following items were intentionally deferred and are not silently dropped:
 
 The full test and verification log is in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-## License
-
-MIT, see [LICENSE](LICENSE).
 
 ## Online multiplayer
 
 Create or join a room from the lobby ("Play online with friends"). Rooms use Supabase Realtime broadcast (no tables); the host device is authoritative and recomputes scores. Online play is optional. Create a free Supabase project (no tables or migrations needed, Realtime broadcast only), copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
