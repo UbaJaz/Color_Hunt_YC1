@@ -80,9 +80,9 @@ export function ResultsScreen({ onContinue, onRetake, retakesLeft }: ResultsScre
       </div>
 
       <div className="flex flex-col items-center gap-6">
-        <div className="flex items-center gap-6">
+        <div className="flex items-start gap-6">
           <ColorSwatch hex={currentRound.targetColor.hex} label="Target" sublabel={currentRound.targetColor.name} />
-          <span className="text-2xl text-neutral-500">vs</span>
+          <span className="mt-8 text-2xl text-neutral-500">vs</span>
           {result.extractedRgb ? (
             <div className="flex flex-col items-center gap-2">
               <ColorSwatch
@@ -118,9 +118,9 @@ export function ResultsScreen({ onContinue, onRetake, retakesLeft }: ResultsScre
       {currentRound.targetColor2 && result.pair && (
         <div className="flex flex-col items-center gap-2">
           <p className="text-xs uppercase tracking-wide text-neutral-400">Cool colour · {Math.round(result.pair[1].score)} / 100</p>
-          <div className="flex items-center gap-6">
+          <div className="flex items-start gap-6">
             <ColorSwatch hex={currentRound.targetColor2.hex} label="Target" sublabel={currentRound.targetColor2.name} />
-            <span className="text-2xl text-neutral-500">vs</span>
+            <span className="mt-8 text-2xl text-neutral-500">vs</span>
             {result.pair[1].extractedRgb ? (
               <ColorSwatch hex={rgbToHex(result.pair[1].extractedRgb)} label="Your pick" sublabel={rgbToHex(result.pair[1].extractedRgb)} />
             ) : (
